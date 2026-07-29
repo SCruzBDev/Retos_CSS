@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Absolute position / landscape - animación y sonido</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="paisaje" class="dia">
+  <img id="nube" class="objeto" src="https://icons.iconarchive.com/icons/flaticonmaker/flat-style/256/cloud-icon.png" alt="">
+
+  <img id="bici" class="objeto" src="https://icons.iconarchive.com/icons/aha-soft/transport/256/bike-icon.png" alt="">
+  <img id="arbol" class="objeto" src="https://icons.iconarchive.com/icons/google/noto-emoji-animals-nature/512/22330-deciduous-tree-icon.png" alt="">
+
+  <!-- El sol y la luna van dentro de un "envoltorio" que se encarga del
+       movimiento de salida/puesta (translate + opacity). La imagen de
+       adentro tiene su propio pulso (scale). Separarlos evita que las
+       dos animaciones compitan por la misma propiedad transform. -->
+  <div id="sol-wrap" class="astro-wrap">
+    <img id="sol" src="https://icons.iconarchive.com/icons/dapino/beach/256/sun-icon.png" alt="">
+  </div>
+  <div id="luna-wrap" class="astro-wrap">
+    <img id="luna" src="https://icons.iconarchive.com/icons/google/noto-emoji-travel-places/512/42641-full-moon-icon.png" alt="">
+  </div>
+
+  <img id="nevado" class="objeto" src="https://icons.iconarchive.com/icons/google/noto-emoji-travel-places/512/42462-mountain-icon.png" alt="">
+  <img id="nevado2" class="objeto" src="https://icons.iconarchive.com/icons/google/noto-emoji-travel-places/512/42462-mountain-icon.png" alt="">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

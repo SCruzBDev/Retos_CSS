@@ -1,0 +1,300 @@
+body{
+  background-color:lightblue;
+}
+
+/* Todo el escenario está escalado al 70% de las medidas originales
+   (1200x700 → 840x490) para una interfaz más chica. Cada medida de
+   abajo es la original multiplicada por 0.7, así se mantienen todas
+   las proporciones y solapes exactamente igual que antes. */
+#paisaje{
+  position:relative;
+  width:840px;
+  max-width:94vw;
+  height:490px;
+  border:1px solid gray;
+  background:#00BFFF;
+  margin:20px auto;
+  overflow:hidden;
+  transition: background 2s ease;
+  z-index:0; /* crea un contexto de apilamiento propio, para que los
+                z-index de los hijos (incluido el halo con z-index
+                negativo) se resuelvan siempre DENTRO del escenario */
+}
+
+.objeto{
+  position:absolute;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- Capas del escenario, de atrás hacia adelante ---------- */
+/* 0: sol / luna  →  1: montañas  →  2: bici  →  3: árbol  →  4: nube */
+
+/* Ícono fuente real: 512px, mostrado a 476px (680px de la versión
+   grande × 0.7). Dos imágenes de este ancho todavía se solapan de
+   sobra en el centro (igual que antes, solo que a menor escala).
+
+   pointer-events:none es clave: la imagen PNG tiene fondo transparente
+   pero el navegador igual "escucha" clics en todo su rectángulo. Sin
+   esto, el rectángulo de la montaña (que es enorme) tapaba el área
+   clickeable del sol aunque visualmente no hubiera nada dibujado ahí
+   — por eso el sol "no tenía función". */
+#nevado{
+  bottom:-17.5px;
+  left:-17.5px;
+  width:476px;
+  height:476px;
+  z-index:1;
+  pointer-events:none;
+}
+
+#nevado2{
+  bottom:-17.5px;
+  right:-31.5px;
+  width:476px;
+  height:476px;
+  z-index:1;
+  pointer-events:none;
+}
+
+#bici{
+  bottom:-24.5px;
+  left:364px;
+  width:133px;
+  height:133px;
+  z-index:2;
+  cursor:pointer;
+  animation: avanzar 6s ease-in-out infinite;
+}
+
+/* Decorativo, sin listener de click: se libera del hit-testing por
+   si algún día llega a superponerse con un elemento clickeable */
+#arbol{
+  right:84px;
+  bottom:-4.2px;
+  width:154px;
+  height:154px;
+  z-index:3;
+  transform-origin: bottom center;
+  animation: mecer 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+#nube{
+  top:21px;
+  left:-140px;
+  width:182px;
+  height:auto;
+  cursor:pointer;
+  z-index:4;
+  animation: flotar 12s linear infinite;
+  transition: opacity 1.5s ease, filter 1.5s ease;
+}
+
+/* ---------- Sol y luna ---------- */
+
+/* El envoltorio maneja posición/salida-puesta (transform + opacity).
+   Usa una curva "ease-in" pronunciada para el sol (como si la gravedad
+   lo fuera acelerando al caer) y "ease-out" suave para la luna
+   (se va frenando al asomar, como si flotara). */
+.astro-wrap{
+  position:absolute;
+  width:98px;
+  height:98px;
+  z-index:0;
+  pointer-events:none;
+}
+
+#sol-wrap{
+  top:42px;
+  right:70px;
+  transform: translate(0, 0);
+  opacity:1;
+  transition: transform 2.4s cubic-bezier(0.55,0.05,0.85,0.35),
+              opacity 2s ease 0.3s;
+}
+
+#luna-wrap{
+  top:42px;
+  left:70px;
+  transform: translate(35px, 77px);
+  opacity:0;
+  transition: transform 2.6s cubic-bezier(0.16,1,0.3,1) 0.4s,
+              opacity 2.2s ease 0.4s;
+}
+
+/* La imagen adentro del envoltorio: solo se encarga del pulso (scale)
+   y del filtro de color. Como el transform de "scale" vive acá y el
+   transform de "traslado" vive en el envoltorio de afuera, ambas
+   animaciones conviven sin pisarse. */
+.astro-wrap img{
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:pointer;
+  pointer-events:auto;
+  animation: pulso 3s ease-in-out infinite;
+  transition: filter 1.8s ease;
+}
+
+#luna{
+  pointer-events:none;
+}
+#paisaje.noche #luna{
+  pointer-events:auto;
+}
+#paisaje.noche #sol{
+  pointer-events:none;
+}
+
+/* Halo cálido detrás del sol: crece en el atardecer y se apaga
+   cuando el sol termina de esconderse */
+#sol-wrap::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:98px;
+  height:98px;
+  transform: translate(-50%,-50%) scale(1);
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(255,180,70,0.6) 0%, rgba(255,180,70,0) 70%);
+  opacity:0;
+  transition: opacity 2s ease, transform 2s ease;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Halo frío detrás de la luna */
+#luna-wrap::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:112px;
+  height:112px;
+  transform: translate(-50%,-50%) scale(1);
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(200,215,255,0.55) 0%, rgba(200,215,255,0) 70%);
+  opacity:0;
+  transition: opacity 2.2s ease 0.4s;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes flotar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(980px); }
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+@keyframes mecer {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+@keyframes avanzar {
+  0%, 100% { transform: translateX(-21px); }
+  50%      { transform: translateX(21px); }
+}
+
+/* Titileo de estrellas: anima escala/brillo, nunca opacity (esa la
+   controla la transición día/noche), para que ambas convivan sin
+   pisarse la misma propiedad */
+@keyframes titilar {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.5); filter: brightness(1.9); }
+}
+
+/* ---------- Ciclo del día (se aplican al #paisaje según el estado) ---------- */
+
+/* 0: Día (por defecto, ya definido arriba en #paisaje) */
+#paisaje.dia {
+  background: #00BFFF;
+}
+#paisaje.dia #sol {
+  filter: none;
+}
+#paisaje.dia .montana, #paisaje.dia #nevado, #paisaje.dia #nevado2 {
+  filter: none;
+}
+
+/* 1: Nublado */
+#paisaje.nublado {
+  background: #9aa5ab;
+}
+#paisaje.nublado #sol {
+  filter: brightness(0.6) grayscale(0.6);
+}
+#paisaje.nublado #sol-wrap {
+  opacity: 0.7;
+}
+#paisaje.nublado #nube {
+  filter: brightness(0.85);
+}
+
+/* 2: Tarde (atardecer): el sol se tiñe de naranja y el halo cálido
+   empieza a crecer detrás suyo */
+#paisaje.tarde {
+  background: linear-gradient(to bottom, #ff7e5f, #feb47b 60%, #d98a5f);
+}
+#paisaje.tarde #sol {
+  filter: sepia(0.7) saturate(4) hue-rotate(-20deg);
+}
+#paisaje.tarde #sol-wrap::after {
+  opacity: 0.9;
+  transform: translate(-50%,-50%) scale(1.9);
+}
+
+/* 3: Noche: el sol se hunde detrás de las montañas con una leve
+   deriva hacia el valle central, y la luna sube desde el lado
+   opuesto del cielo con también una leve deriva */
+#paisaje.noche {
+  background: #0b1330;
+}
+#paisaje.noche #sol-wrap {
+  opacity: 0;
+  transform: translate(-49px, 182px);
+}
+#paisaje.noche #sol-wrap::after {
+  opacity: 0; /* el halo se apaga junto con el sol al esconderse del todo */
+}
+#paisaje.noche #luna-wrap {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+#paisaje.noche #luna-wrap::after {
+  opacity: 0.85;
+}
+#paisaje.noche #nube {
+  filter: brightness(0.4);
+}
+#paisaje.noche #arbol,
+#paisaje.noche #bici,
+#paisaje.noche #nevado,
+#paisaje.noche #nevado2 {
+  filter: brightness(0.5);
+}
+
+/* Estrellas que aparecen solo de noche, con titileo escalonado
+   (el retraso de cada una se asigna aleatoriamente desde script.js) */
+.estrella {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  pointer-events: none;
+  animation: titilar 2.4s ease-in-out infinite;
+}
+#paisaje.noche .estrella {
+  opacity: 0.9;
+}

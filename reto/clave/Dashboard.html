@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco Croocs · Mi cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="body--dashboard">
+
+  <nav class="topbar">
+    <a class="topbar__brand" href="index.html">
+      <span class="mark">CR</span>
+      BANCO CROOCS
+    </a>
+    <button class="topbar__logout" id="btnSalir">CERRAR SESIÓN</button>
+  </nav>
+
+  <main class="dashboard">
+
+    <section class="dashboard__greeting">
+      <p class="eyebrow">SUCURSAL VIRTUAL</p>
+      <h1 id="saludo">Hola de nuevo</h1>
+      <p class="dashboard__lead">Este es el resumen de tu cuenta al día de hoy.</p>
+    </section>
+
+    <section class="balance-card">
+      <p class="balance-card__label">SALDO DISPONIBLE</p>
+      <p class="balance-card__amount" id="saldoTotal">$ 0,00</p>
+      <div class="balance-card__meta">
+        <span class="balance-card__account">CAJA DE AHORRO •••• 4471</span>
+        <span class="balance-card__updated">ACTUALIZADO AHORA</span>
+      </div>
+    </section>
+
+    <section class="movimientos">
+      <div class="movimientos__head">
+        <h2>Movimientos recientes</h2>
+        <span class="movimientos__periodo">ÚLTIMOS 7 DÍAS</span>
+      </div>
+
+      <ul class="movimientos__lista" id="listaMovimientos" aria-live="polite">
+        <!-- Generado dinámicamente por dashboard.js -->
+      </ul>
+    </section>
+
+  </main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
