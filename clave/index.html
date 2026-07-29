@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco Croocs · Ingresar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="noise" aria-hidden="true"></div>
+
+  <span class="watermark" aria-hidden="true">CROOCS</span>
+
+  <header class="topline">
+    <span class="topline__item">SUCURSAL VIRTUAL</span>
+    <span class="topline__dot">·</span>
+    <span class="topline__item">DATÁFONO SEGURO</span>
+    <span class="topline__dot">·</span>
+    <span class="topline__item">V0.19.0</span>
+  </header>
+
+  <main class="scene">
+
+    <div class="hero">
+      <p class="eyebrow">FREE · PLUS · SUPER · ULTRA</p>
+      <h1 class="hero__title">BANCO<br>CROOCS</h1>
+      <p class="hero__lead">
+        Ingresá tu clave con el datáfono digital. El patrón de números
+        se reordena cada vez que tocás una tecla, para que nadie pueda
+        memorizar tus movimientos.
+      </p>
+    </div>
+
+    <section class="datafono" aria-label="Datáfono para ingresar la clave">
+
+      <div class="datafono__vents" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="lcd" id="pinDisplay">
+        <div class="lcd__row">
+          <span class="lcd__label">CLAVE</span>
+          <span class="lcd__status" id="pinStatus">— — — — —</span>
+        </div>
+        <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+      </div>
+
+      <div class="keypad" id="keypad" aria-label="Teclado numérico">
+        <!-- Generado dinámicamente por script.js -->
+      </div>
+
+      <p class="datafono__label">MOD. CX-73 · TECLADO ANTIFRAUDE</p>
+    </section>
+
+    <p class="demo-note" id="demoNote">Generando clave de la sesión&hellip;</p>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
