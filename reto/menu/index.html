@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco Croocs · Navegación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a class="navbar__brand" href="#inicio" data-target="inicio">
+      <span class="mark">CR</span>
+      BANCO CROOCS
+    </a>
+
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="#inicio" class="nav-link is-active" data-target="inicio">Inicio</a></li>
+      <li><a href="#cuentas" class="nav-link" data-target="cuentas">Cuentas</a></li>
+      <li><a href="#tarjetas" class="nav-link" data-target="tarjetas">Tarjetas</a></li>
+      <li><a href="#inversiones" class="nav-link" data-target="inversiones">Inversiones</a></li>
+      <li><a href="#sucursales" class="nav-link" data-target="sucursales">Sucursales</a></li>
+      <li><a href="#contacto" class="nav-link" data-target="contacto">Contacto</a></li>
+    </ul>
+
+    <span class="navbar__pill" id="navPill" aria-hidden="true"></span>
+  </nav>
+
+  <main>
+
+    <section id="inicio" class="section section--hero">
+      <p class="eyebrow">SUCURSAL VIRTUAL</p>
+      <h1>Tu banco,<br>sin filas ni horarios.</h1>
+      <p class="section__lead">
+        Gestioná tus cuentas, tarjetas e inversiones desde un mismo lugar.
+        Elegí una sección del menú: el scroll se calcula y anima con
+        JavaScript, no con un simple enlace ancla.
+      </p>
+    </section>
+
+    <section id="cuentas" class="section">
+      <p class="eyebrow">01 — CUENTAS</p>
+      <h2>Cuenta corriente y caja de ahorro</h2>
+      <p class="section__lead">
+        Abrí tu cuenta en minutos, sin costos de mantenimiento el primer año.
+        Transferencias inmediatas y resúmenes siempre disponibles en la app.
+      </p>
+    </section>
+
+    <section id="tarjetas" class="section section--alt">
+      <p class="eyebrow">02 — TARJETAS</p>
+      <h2>Débito y crédito, a tu ritmo</h2>
+      <p class="section__lead">
+        Activá o bloqueá tu tarjeta al instante, definí límites de consumo
+        y recibí una alerta cada vez que la uses.
+      </p>
+    </section>
+
+    <section id="inversiones" class="section">
+      <p class="eyebrow">03 — INVERSIONES</p>
+      <h2>Hacé crecer tus ahorros</h2>
+      <p class="section__lead">
+        Plazos fijos, fondos comunes y carteras sugeridas según tu perfil
+        de riesgo, con seguimiento en tiempo real.
+      </p>
+    </section>
+
+    <section id="sucursales" class="section section--alt">
+      <p class="eyebrow">04 — SUCURSALES</p>
+      <h2>Encontrá la más cercana</h2>
+      <p class="section__lead">
+        Consultá horarios de atención y turno previo antes de acercarte,
+        para no perder tiempo en la fila.
+      </p>
+    </section>
+
+    <section id="contacto" class="section section--closing">
+      <p class="eyebrow">05 — CONTACTO</p>
+      <h2>¿Necesitás ayuda?</h2>
+      <p class="section__lead">
+        Nuestro equipo está disponible las 24 horas por chat, teléfono
+        o en tu sucursal más cercana.
+      </p>
+    </section>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
